@@ -247,6 +247,8 @@ async def admin_save_images() -> JSONResponse:
     for sig in storage.get_all():
         if sig.signature:
             import datetime as _dt
+import utils.transport
+import utils.session
             dt = _dt.datetime.fromtimestamp(sig.timestamp / 1000)
             date_str = dt.strftime("%Y-%m-%d")
             day_dir = storage.SIGNATURES_DIR / date_str
